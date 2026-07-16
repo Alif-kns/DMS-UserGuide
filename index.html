@@ -1,0 +1,951 @@
+<title>DMS User Guide</title>
+<meta name="description" content="How to use the Payment Voucher Data Management System — for Makers, Approvers, Releasers, and Admins.">
+<style>
+  /* ---------- Tokens ---------- */
+  :root{
+    --paper:#F4F5F1;
+    --paper-raised:#FFFFFF;
+    --ink:#1C2B2A;
+    --ink-soft:#4B5651;
+    --ink-faint:#7C857F;
+    --accent:#0E6B64;
+    --accent-strong:#0A4E49;
+    --accent-soft:#E1EFEC;
+    --line:#DBDDD4;
+    --line-strong:#C3C7BB;
+
+    --role-maker:#2B6CB0;
+    --role-approver:#95611A;
+    --role-releaser:#2F8F5B;
+    --role-admin:#586472;
+
+    --role-maker-bg:#E4EEF8;
+    --role-approver-bg:#F4E9D8;
+    --role-releaser-bg:#E1F0E7;
+    --role-admin-bg:#E7E9EC;
+
+    --st-draft:#847C6C; --st-draft-bg:#EDEBE4;
+    --st-submitted:#2B6CB0; --st-submitted-bg:#E4EEF8;
+    --st-hold:#A5691F; --st-hold-bg:#F4E9D8;
+    --st-approved:#2F8F5B; --st-approved-bg:#E1F0E7;
+    --st-rejected:#B23A2E; --st-rejected-bg:#F7E4E1;
+    --st-changes:#9C5A18; --st-changes-bg:#F2E6D4;
+    --st-slip:#0E7C86; --st-slip-bg:#DFEEF0;
+    --st-paid:#1F6F4A; --st-paid-bg:#DEEDE4;
+
+    --shadow: 0 1px 2px rgba(28,43,42,.06), 0 8px 24px rgba(28,43,42,.06);
+    --radius: 10px;
+    --font-ui: -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#101613; --paper-raised:#161D1A; --ink:#E7EAE5; --ink-soft:#AAB3AD; --ink-faint:#7C857F;
+      --accent:#46C2B4; --accent-strong:#7BD8CC; --accent-soft:#173430;
+      --line:#2A322E; --line-strong:#3A443F;
+      --role-maker:#7FB2E8; --role-approver:#E0A83E; --role-releaser:#63CE9B; --role-admin:#A8B2BB;
+      --role-maker-bg:#1B2A38; --role-approver-bg:#332812; --role-releaser-bg:#173427; --role-admin-bg:#242A2F;
+      --st-draft:#C2BBA9; --st-draft-bg:#25241D;
+      --st-submitted:#7FB2E8; --st-submitted-bg:#182636;
+      --st-hold:#E3A24E; --st-hold-bg:#332811;
+      --st-approved:#63CE9B; --st-approved-bg:#12291d;
+      --st-rejected:#E2695C; --st-rejected-bg:#331815;
+      --st-changes:#D98A50; --st-changes-bg:#2E2113;
+      --st-slip:#5FCBD4; --st-slip-bg:#0F2A2C;
+      --st-paid:#5BCB94; --st-paid-bg:#122A1E;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#101613; --paper-raised:#161D1A; --ink:#E7EAE5; --ink-soft:#AAB3AD; --ink-faint:#7C857F;
+    --accent:#46C2B4; --accent-strong:#7BD8CC; --accent-soft:#173430;
+    --line:#2A322E; --line-strong:#3A443F;
+    --role-maker:#7FB2E8; --role-approver:#E0A83E; --role-releaser:#63CE9B; --role-admin:#A8B2BB;
+    --role-maker-bg:#1B2A38; --role-approver-bg:#332812; --role-releaser-bg:#173427; --role-admin-bg:#242A2F;
+    --st-draft:#C2BBA9; --st-draft-bg:#25241D;
+    --st-submitted:#7FB2E8; --st-submitted-bg:#182636;
+    --st-hold:#E3A24E; --st-hold-bg:#332811;
+    --st-approved:#63CE9B; --st-approved-bg:#12291d;
+    --st-rejected:#E2695C; --st-rejected-bg:#331815;
+    --st-changes:#D98A50; --st-changes-bg:#2E2113;
+    --st-slip:#5FCBD4; --st-slip-bg:#0F2A2C;
+    --st-paid:#5BCB94; --st-paid-bg:#122A1E;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"]{
+    --paper:#F4F5F1; --paper-raised:#FFFFFF; --ink:#1C2B2A; --ink-soft:#4B5651; --ink-faint:#7C857F;
+    --accent:#0E6B64; --accent-strong:#0A4E49; --accent-soft:#E1EFEC;
+    --line:#DBDDD4; --line-strong:#C3C7BB;
+    --role-maker:#2B6CB0; --role-approver:#95611A; --role-releaser:#2F8F5B; --role-admin:#586472;
+    --role-maker-bg:#E4EEF8; --role-approver-bg:#F4E9D8; --role-releaser-bg:#E1F0E7; --role-admin-bg:#E7E9EC;
+    --st-draft:#847C6C; --st-draft-bg:#EDEBE4;
+    --st-submitted:#2B6CB0; --st-submitted-bg:#E4EEF8;
+    --st-hold:#A5691F; --st-hold-bg:#F4E9D8;
+    --st-approved:#2F8F5B; --st-approved-bg:#E1F0E7;
+    --st-rejected:#B23A2E; --st-rejected-bg:#F7E4E1;
+    --st-changes:#9C5A18; --st-changes-bg:#F2E6D4;
+    --st-slip:#0E7C86; --st-slip-bg:#DFEEF0;
+    --st-paid:#1F6F4A; --st-paid-bg:#DEEDE4;
+    color-scheme: light;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-ui);
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:var(--font-ui);
+    font-weight:800;
+    letter-spacing:-0.01em;
+    text-wrap:balance;
+    color:var(--ink);
+    margin:0 0 .5em;
+  }
+  p{margin:0 0 1em; max-width:65ch;}
+  a{color:var(--accent-strong);}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  ::selection{background:var(--accent-soft);}
+
+  .eyebrow{
+    font-size:.72rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent-strong); margin:0 0 .4em;
+  }
+
+  /* ---------- Shell layout ---------- */
+  .shell{
+    display:grid;
+    grid-template-columns: 260px minmax(0,1fr);
+    max-width:1280px;
+    margin:0 auto;
+  }
+  .rail{
+    position:sticky; top:0; align-self:start;
+    height:100vh;
+    overflow-y:auto;
+    padding:1.5rem 1.25rem 2rem;
+    border-right:1px solid var(--line);
+    scrollbar-width:thin;
+  }
+  .rail-brand{
+    display:flex; align-items:center; gap:.6rem;
+    margin-bottom:1.1rem;
+  }
+  .rail-mark{
+    width:34px; height:34px; border-radius:8px;
+    background:var(--accent); color:var(--paper-raised);
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:.95rem; flex:none;
+  }
+  .rail-brand strong{font-size:.95rem; display:block; line-height:1.2;}
+  .rail-brand span{font-size:.72rem; color:var(--ink-faint);}
+
+  .theme-toggle{
+    display:flex; gap:.3rem; margin-bottom:1.2rem;
+  }
+  .theme-toggle button{
+    flex:1; font-family:var(--font-ui); font-size:.72rem; font-weight:600;
+    padding:.4rem .3rem; border-radius:7px; border:1px solid var(--line);
+    background:var(--paper-raised); color:var(--ink-soft); cursor:pointer;
+  }
+  .theme-toggle button[aria-pressed="true"]{
+    background:var(--accent-soft); border-color:var(--accent); color:var(--accent-strong);
+  }
+
+  .lang-toggle{
+    display:flex; gap:.3rem; margin-bottom:1.2rem;
+  }
+  .lang-toggle button{
+    flex:1; font-family:var(--font-ui); font-size:.72rem; font-weight:700;
+    padding:.4rem .3rem; border-radius:7px; border:1px solid var(--line);
+    background:var(--paper-raised); color:var(--ink-soft); cursor:pointer;
+  }
+  .lang-toggle button[aria-pressed="true"]{
+    background:var(--accent); border-color:var(--accent); color:#fff;
+  }
+
+  /* ---------- Bilingual text (EN/ID) ---------- */
+  [data-i18n]{ display:none; }
+  html[lang="en"] [data-i18n="en"]{ display:contents; }
+  html[lang="id"] [data-i18n="id"]{ display:contents; }
+
+  .role-filter{margin-bottom:1.4rem;}
+  .role-filter .label{font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.5rem; display:block;}
+  .role-chip-list{display:flex; flex-wrap:wrap; gap:.4rem;}
+  .role-chip{
+    font-family:var(--font-ui); font-size:.76rem; font-weight:600;
+    border:1px solid var(--line); background:var(--paper-raised); color:var(--ink-soft);
+    padding:.32rem .62rem; border-radius:999px; cursor:pointer;
+  }
+  .role-chip[aria-pressed="true"]{ color:var(--paper-raised); border-color:transparent; }
+  .role-chip[data-role="everyone"][aria-pressed="true"]{ background:var(--ink); }
+  .role-chip[data-role="Maker"][aria-pressed="true"]{ background:var(--role-maker); }
+  .role-chip[data-role="Approver"][aria-pressed="true"]{ background:var(--role-approver); }
+  .role-chip[data-role="Releaser"][aria-pressed="true"]{ background:var(--role-releaser); }
+  .role-chip[data-role="Admin"][aria-pressed="true"]{ background:var(--role-admin); }
+
+  nav.toc ol{list-style:none; margin:0; padding:0; counter-reset:toc;}
+  nav.toc li{counter-increment:toc; margin-bottom:.15rem;}
+  nav.toc a{
+    display:flex; gap:.5rem; align-items:baseline;
+    text-decoration:none; color:var(--ink-soft); font-size:.85rem;
+    padding:.3rem .5rem; border-radius:7px;
+  }
+  nav.toc a::before{
+    content:counter(toc,decimal-leading-zero);
+    font-family:var(--font-mono); font-size:.72rem; color:var(--ink-faint); flex:none;
+  }
+  nav.toc a:hover, nav.toc a.active{ background:var(--accent-soft); color:var(--accent-strong); }
+
+  main{padding:0 clamp(1.25rem,4vw,3.5rem) 4rem;}
+
+  /* ---------- Masthead (styled like a voucher header) ---------- */
+  .masthead{
+    margin:2.25rem 0 2.5rem;
+    border:1px solid var(--line-strong);
+    border-radius:var(--radius);
+    background:var(--paper-raised);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .masthead-top{
+    padding:1.6rem 1.8rem 1.2rem;
+    border-bottom:1px dashed var(--line-strong);
+  }
+  .masthead-top .eyebrow{margin-bottom:.3rem;}
+  .masthead h1{font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:.35rem;}
+  .masthead-top p{margin:0; color:var(--ink-soft); max-width:60ch;}
+  .masthead-fields{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+    gap:0;
+  }
+  .mf{ padding:.85rem 1.4rem; border-right:1px dashed var(--line-strong); }
+  .mf:last-child{border-right:none;}
+  .mf .k{font-size:.66rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.2rem;}
+  .mf .v{font-family:var(--font-mono); font-size:.86rem; color:var(--ink); font-variant-numeric:tabular-nums;}
+
+  /* ---------- Sections ---------- */
+  section{ scroll-margin-top:1.5rem; margin-bottom:3.2rem; }
+  section > .eyebrow{}
+  section h2{font-size:1.5rem; display:flex; align-items:center; gap:.6rem; flex-wrap:wrap;}
+  .role-tags{display:inline-flex; gap:.3rem; vertical-align:middle;}
+  .role-pill{
+    font-size:.66rem; font-weight:700; padding:.18rem .5rem; border-radius:999px;
+    letter-spacing:.02em;
+  }
+  .role-pill.Maker{background:var(--role-maker-bg); color:var(--role-maker);}
+  .role-pill.Approver{background:var(--role-approver-bg); color:var(--role-approver);}
+  .role-pill.Releaser{background:var(--role-releaser-bg); color:var(--role-releaser);}
+  .role-pill.Admin{background:var(--role-admin-bg); color:var(--role-admin);}
+  .role-pill.Everyone{background:var(--accent-soft); color:var(--accent-strong);}
+
+  .lede{font-size:1.05rem; color:var(--ink-soft);}
+
+  /* Hide sections not matching the active role filter */
+  [data-roles]{ }
+  body[data-filter="Maker"] [data-roles]:not([data-roles*="Maker"]),
+  body[data-filter="Approver"] [data-roles]:not([data-roles*="Approver"]),
+  body[data-filter="Releaser"] [data-roles]:not([data-roles*="Releaser"]),
+  body[data-filter="Admin"] [data-roles]:not([data-roles*="Admin"]){
+    display:none;
+  }
+
+  /* ---------- Callouts ---------- */
+  .callout{
+    border:1px solid var(--line-strong); border-left:4px solid var(--accent);
+    background:var(--accent-soft); border-radius:8px;
+    padding:.9rem 1.1rem; margin:1rem 0; max-width:65ch;
+  }
+  .callout.warn{ border-left-color:var(--st-hold); background:var(--st-hold-bg); }
+  .callout p{margin:0;}
+  .callout strong{display:block; margin-bottom:.2rem; font-size:.92rem;}
+
+  /* ---------- Step list ---------- */
+  ol.steps{list-style:none; margin:1.2rem 0; padding:0; counter-reset:step; max-width:65ch;}
+  ol.steps li{
+    counter-increment:step; position:relative;
+    padding:.15rem 0 1.1rem 2.6rem; border-left:1px solid var(--line);
+    margin-left:.9rem;
+  }
+  ol.steps li:last-child{border-left-color:transparent; padding-bottom:0;}
+  ol.steps li::before{
+    content:counter(step); position:absolute; left:-.9rem; top:-.05rem;
+    width:1.8rem; height:1.8rem; border-radius:50%;
+    background:var(--paper-raised); border:1px solid var(--accent); color:var(--accent-strong);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--font-mono); font-size:.8rem; font-weight:700;
+  }
+  ol.steps strong{display:block; font-size:.98rem; margin-bottom:.15rem;}
+  ol.steps span{color:var(--ink-soft); font-size:.92rem;}
+
+  /* ---------- Mock UI frames ---------- */
+  .mock{
+    border:1px solid var(--line-strong); border-radius:var(--radius);
+    background:var(--paper-raised); box-shadow:var(--shadow);
+    overflow:hidden; margin:1.2rem 0 .5rem; max-width:640px;
+  }
+  .mock-bar{
+    display:flex; align-items:center; gap:.4rem;
+    padding:.55rem .8rem; border-bottom:1px solid var(--line);
+    background:linear-gradient(var(--paper),transparent);
+  }
+  .mock-bar .dot{width:8px; height:8px; border-radius:50%; background:var(--line-strong);}
+  .mock-bar .tab{
+    font-size:.72rem; font-weight:700; color:var(--ink-soft);
+    background:var(--paper); border:1px solid var(--line); border-radius:6px;
+    padding:.15rem .6rem; margin-left:.4rem;
+  }
+  .mock-body{padding:1rem 1.1rem;}
+  .mock-caption{
+    font-size:.74rem; color:var(--ink-faint); margin:.4rem 0 1.2rem; font-style:italic;
+  }
+
+  .mock-row{display:flex; gap:.7rem; flex-wrap:wrap; margin-bottom:.7rem;}
+  .mock-field{flex:1; min-width:130px;}
+  .mock-field label{display:block; font-size:.68rem; font-weight:700; color:var(--ink-faint); margin-bottom:.25rem; text-transform:uppercase; letter-spacing:.05em;}
+  .mock-input{
+    border:1px solid var(--line-strong); border-radius:6px; background:var(--paper);
+    padding:.45rem .55rem; font-size:.82rem; color:var(--ink-soft); font-family:var(--font-ui);
+  }
+  .mock-btn{
+    display:inline-flex; align-items:center; gap:.35rem;
+    font-size:.8rem; font-weight:700; border-radius:7px; padding:.45rem .85rem;
+    border:1px solid transparent; cursor:default; font-family:var(--font-ui);
+  }
+  .mock-btn.primary{background:var(--accent); color:#fff;}
+  .mock-btn.secondary{background:var(--paper); color:var(--ink-soft); border-color:var(--line-strong);}
+  .mock-btn.danger{background:var(--st-rejected); color:#fff;}
+  .mock-actions{display:flex; gap:.5rem; justify-content:flex-end; margin-top:.9rem; padding-top:.8rem; border-top:1px solid var(--line);}
+
+  .mock-table{width:100%; border-collapse:collapse; font-size:.8rem;}
+  .mock-table th{
+    text-align:left; font-size:.66rem; text-transform:uppercase; letter-spacing:.05em;
+    color:var(--ink-faint); border-bottom:1px solid var(--line); padding:.4rem .5rem;
+  }
+  .mock-table td{padding:.5rem; border-bottom:1px solid var(--line); color:var(--ink-soft); font-variant-numeric:tabular-nums;}
+  .mock-table tr:last-child td{border-bottom:none;}
+
+  .badge{
+    display:inline-block; font-size:.68rem; font-weight:700; padding:.16rem .55rem; border-radius:999px;
+  }
+  .badge.draft{background:var(--st-draft-bg); color:var(--st-draft);}
+  .badge.submitted{background:var(--st-submitted-bg); color:var(--st-submitted);}
+  .badge.hold{background:var(--st-hold-bg); color:var(--st-hold);}
+  .badge.approved{background:var(--st-approved-bg); color:var(--st-approved);}
+  .badge.rejected{background:var(--st-rejected-bg); color:var(--st-rejected);}
+  .badge.changes{background:var(--st-changes-bg); color:var(--st-changes);}
+  .badge.slip{background:var(--st-slip-bg); color:var(--st-slip);}
+  .badge.paid{background:var(--st-paid-bg); color:var(--st-paid);}
+
+  .stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:.6rem;}
+  .stat-card{border:1px solid var(--line); border-radius:8px; padding:.7rem .8rem; background:var(--paper);}
+  .stat-card .n{font-family:var(--font-mono); font-size:1.25rem; font-weight:700; font-variant-numeric:tabular-nums;}
+  .stat-card .l{font-size:.68rem; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em;}
+
+  /* ---------- Cards / grids ---------- */
+  .card-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1rem; margin:1.2rem 0;}
+  .card{border:1px solid var(--line); border-radius:9px; padding:1rem 1.1rem; background:var(--paper-raised);}
+  .card h4{font-size:.95rem; margin-bottom:.3rem;}
+  .card p{font-size:.88rem; color:var(--ink-soft); margin:0;}
+
+  /* ---------- Workflow diagram ---------- */
+  .flow{
+    display:flex; align-items:stretch; gap:.4rem; flex-wrap:wrap; margin:1.4rem 0 2rem;
+  }
+  .flow-node{
+    flex:1 1 120px; min-width:110px; border-radius:9px; padding:.75rem .8rem;
+    border:1px solid var(--line-strong); background:var(--paper-raised); position:relative;
+  }
+  .flow-node .status{font-weight:800; font-size:.86rem; margin-bottom:.25rem; display:block;}
+  .flow-node .who{font-size:.7rem; color:var(--ink-faint);}
+  .flow-arrow{align-self:center; color:var(--ink-faint); font-size:1.1rem; flex:none; padding:0 .1rem;}
+  .flow-branch{display:flex; flex-direction:column; gap:.4rem; flex:1 1 120px; min-width:110px;}
+
+  /* ---------- Table (glossary / notifications) ---------- */
+  .data-table-wrap{overflow-x:auto; margin:1.2rem 0;}
+  table.data{width:100%; border-collapse:collapse; font-size:.88rem; min-width:520px;}
+  table.data th{
+    text-align:left; padding:.6rem .7rem; border-bottom:2px solid var(--line-strong);
+    font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-faint);
+  }
+  table.data td{padding:.6rem .7rem; border-bottom:1px solid var(--line); vertical-align:top; color:var(--ink-soft);}
+  table.data tr:last-child td{border-bottom:none;}
+
+  /* ---------- FAQ ---------- */
+  details.faq{
+    border:1px solid var(--line); border-radius:8px; padding:.7rem 1rem; margin-bottom:.6rem;
+    background:var(--paper-raised);
+  }
+  details.faq summary{
+    cursor:pointer; font-weight:700; font-size:.94rem; list-style:none; display:flex; justify-content:space-between; align-items:center;
+  }
+  details.faq summary::-webkit-details-marker{display:none;}
+  details.faq summary::after{content:"+"; color:var(--accent-strong); font-weight:800; font-size:1.1rem;}
+  details.faq[open] summary::after{content:"–";}
+  details.faq p{margin-top:.6rem; font-size:.9rem;}
+
+  /* ---------- Icons ---------- */
+  .ic{width:1em; height:1em; display:inline-block; vertical-align:-0.15em; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;}
+
+  footer.page{
+    border-top:1px solid var(--line); padding-top:1.5rem; color:var(--ink-faint); font-size:.82rem;
+  }
+
+  @media (max-width: 880px){
+    .shell{grid-template-columns:1fr;}
+    .rail{position:relative; height:auto; border-right:none; border-bottom:1px solid var(--line);}
+    nav.toc{display:none;}
+  }
+
+  @media print{
+    .rail{display:none;}
+    .shell{display:block;}
+    a[href]::after{content:"";}
+    .mock{box-shadow:none;}
+    section{break-inside:avoid;}
+  }
+</style>
+<script>document.documentElement.lang=(function(){try{return localStorage.getItem('dms-guide-lang')||'en';}catch(e){return 'en';}})();</script>
+
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 4.5 1.5 6 2 7H4c.5-1 2-2.5 2-7Z"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="ic-pencil" viewBox="0 0 24 24"><path d="m15 4 5 5L8 21H3v-5Z"/></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+      <div class="rail-mark">DMS</div>
+      <div><strong><span data-i18n="en">User Guide</span><span data-i18n="id">Panduan Pengguna</span></strong><span><span data-i18n="en">Payment Voucher System</span><span data-i18n="id">Sistem Voucher Pembayaran</span></span></div>
+    </div>
+
+    <div class="lang-toggle" role="group" aria-label="Language / Bahasa">
+      <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang-btn="id" aria-pressed="false">ID</button>
+    </div>
+
+    <div class="theme-toggle" role="group" aria-label="Color theme">
+      <button type="button" data-theme-btn="light" aria-pressed="false"><span data-i18n="en">Light</span><span data-i18n="id">Terang</span></button>
+      <button type="button" data-theme-btn="dark" aria-pressed="false"><span data-i18n="en">Dark</span><span data-i18n="id">Gelap</span></button>
+      <button type="button" data-theme-btn="auto" aria-pressed="true"><span data-i18n="en">Auto</span><span data-i18n="id">Otomatis</span></button>
+    </div>
+
+    <div class="role-filter">
+      <span class="label"><span data-i18n="en">Show me</span><span data-i18n="id">Tampilkan untuk</span></span>
+      <div class="role-chip-list" role="group" aria-label="Filter by role">
+        <button class="role-chip" data-role="everyone" aria-pressed="true"><span data-i18n="en">Everyone</span><span data-i18n="id">Semua Peran</span></button>
+        <button class="role-chip" data-role="Maker" aria-pressed="false">Maker</button>
+        <button class="role-chip" data-role="Approver" aria-pressed="false">Approver</button>
+        <button class="role-chip" data-role="Releaser" aria-pressed="false">Releaser</button>
+        <button class="role-chip" data-role="Admin" aria-pressed="false">Admin</button>
+      </div>
+    </div>
+
+    <nav class="toc" aria-label="Table of contents">
+      <ol>
+        <li><a href="#welcome"><span data-i18n="en">What DMS is</span><span data-i18n="id">Apa itu DMS</span></a></li>
+        <li><a href="#big-picture"><span data-i18n="en">The big picture</span><span data-i18n="id">Gambaran besar</span></a></li>
+        <li><a href="#getting-started"><span data-i18n="en">Getting started</span><span data-i18n="id">Memulai</span></a></li>
+        <li><a href="#home-screen"><span data-i18n="en">Your home screen</span><span data-i18n="id">Layar utama Anda</span></a></li>
+        <li><a href="#dashboard"><span data-i18n="en">Dashboard tab</span><span data-i18n="id">Tab Dashboard</span></a></li>
+        <li><a href="#vouchers-tab"><span data-i18n="en">Vouchers tab</span><span data-i18n="id">Tab Vouchers</span></a></li>
+        <li><a href="#for-makers"><span data-i18n="en">For Makers</span><span data-i18n="id">Untuk Maker</span></a></li>
+        <li><a href="#for-approvers"><span data-i18n="en">For Approvers</span><span data-i18n="id">Untuk Approver</span></a></li>
+        <li><a href="#for-releasers"><span data-i18n="en">For Releasers</span><span data-i18n="id">Untuk Releaser</span></a></li>
+        <li><a href="#for-admins"><span data-i18n="en">For Admins</span><span data-i18n="id">Untuk Admin</span></a></li>
+        <li><a href="#reports"><span data-i18n="en">Reports &amp; downloads</span><span data-i18n="id">Laporan &amp; unduhan</span></a></li>
+        <li><a href="#notifications"><span data-i18n="en">Notifications &amp; email</span><span data-i18n="id">Notifikasi &amp; email</span></a></li>
+        <li><a href="#glossary"><span data-i18n="en">Status glossary</span><span data-i18n="id">Daftar istilah status</span></a></li>
+        <li><a href="#faq"><span data-i18n="en">FAQ</span><span data-i18n="id">Tanya jawab</span></a></li>
+      </ol>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="masthead">
+      <div class="masthead-top">
+        <p class="eyebrow"><span data-i18n="en">User Guide</span><span data-i18n="id">Panduan Pengguna</span></p>
+        <h1><span data-i18n="en">Getting things paid — the DMS way</span><span data-i18n="id">Memproses Pembayaran, Cara DMS</span></h1>
+        <p><span data-i18n="en">DMS is where a payment request starts as a simple form and ends as money in a vendor's bank account, with three people checking it along the way: a <strong>Maker</strong> who raises it, an <strong>Approver</strong> who checks it, and a <strong>Releaser</strong> who pays it. An <strong>Admin</strong> keeps the users, teams and companies in order behind the scenes.</span><span data-i18n="id">DMS adalah tempat permintaan pembayaran dimulai sebagai formulir sederhana dan berakhir sebagai uang yang masuk ke rekening bank vendor, dengan tiga orang yang memeriksanya di sepanjang proses: <strong>Maker</strong> yang mengajukan, <strong>Approver</strong> yang memeriksa, dan <strong>Releaser</strong> yang membayarkannya. <strong>Admin</strong> menjaga data pengguna, tim, dan perusahaan tetap rapi di belakang layar.</span></p>
+      </div>
+      <div class="masthead-fields">
+        <div class="mf"><span class="k"><span data-i18n="en">Guide No.</span><span data-i18n="id">No. Panduan</span></span><span class="v">DMS-UG-001</span></div>
+        <div class="mf"><span class="k"><span data-i18n="en">Covers version</span><span data-i18n="id">Mencakup Versi</span></span><span class="v">~v1.3.0</span></div>
+        <div class="mf"><span class="k"><span data-i18n="en">Applies to</span><span data-i18n="id">Berlaku Untuk</span></span><span class="v"><span data-i18n="en">All roles</span><span data-i18n="id">Semua Peran</span></span></div>
+        <div class="mf"><span class="k"><span data-i18n="en">Read time</span><span data-i18n="id">Waktu Baca</span></span><span class="v"><span data-i18n="en">~15 min</span><span data-i18n="id">~15 menit</span></span></div>
+      </div>
+    </div>
+
+    <!-- 1. WELCOME -->
+    <section id="welcome" data-roles="Everyone">
+      <p class="eyebrow"><span data-i18n="en">01 · Overview</span><span data-i18n="id">01 · Ikhtisar</span></p>
+      <h2><span data-i18n="en">What DMS is</span><span data-i18n="id">Apa itu DMS</span> <span class="role-tags"><span class="role-pill Everyone"><span data-i18n="en">Everyone</span><span data-i18n="id">Semua Peran</span></span></span></h2>
+      <p class="lede"><span data-i18n="en">DMS (short for the payment voucher <em>Data Management System</em>) replaces a paper trail of invoices, sign-off slips and bank confirmations with one tracked digital record — called a <strong>voucher</strong> — per payment.</span><span data-i18n="id">DMS (singkatan dari <em>Data Management System</em> untuk voucher pembayaran) menggantikan tumpukan kertas berupa faktur, lembar persetujuan, dan bukti transfer bank dengan satu catatan digital yang tercatat rapi — disebut <strong>voucher</strong> — untuk setiap pembayaran.</span></p>
+      <p><span data-i18n="en">Every voucher moves through the same checkpoints, and every person only sees the parts of the system that match their job. You don't need to understand databases or code to use it well — this guide only uses the words you'll actually see on screen.</span><span data-i18n="id">Setiap voucher melewati tahapan pemeriksaan yang sama, dan setiap orang hanya melihat bagian sistem yang sesuai dengan tugasnya. Anda tidak perlu memahami database atau kode program untuk menggunakannya dengan baik — panduan ini hanya menggunakan istilah yang benar-benar akan Anda lihat di layar.</span></p>
+      <div class="card-grid">
+        <div class="card">
+          <h4><span class="role-pill Maker">Maker</span></h4>
+          <p><span data-i18n="en">Raises a payment request: fills in the invoice details, attaches the invoice, and submits it for approval.</span><span data-i18n="id">Mengajukan permintaan pembayaran: mengisi detail faktur, melampirkan faktur, dan mengirimkannya untuk disetujui.</span></p>
+        </div>
+        <div class="card">
+          <h4><span class="role-pill Approver">Approver</span></h4>
+          <p><span data-i18n="en">Checks a submitted request is correct and legitimate — approves it, puts it on hold, sends it back for changes, or rejects it.</span><span data-i18n="id">Memeriksa apakah permintaan yang diajukan sudah benar dan sah — menyetujuinya, menahannya sementara, mengembalikannya untuk diperbaiki, atau menolaknya.</span></p>
+        </div>
+        <div class="card">
+          <h4><span class="role-pill Releaser">Releaser</span></h4>
+          <p><span data-i18n="en">Pays approved requests and records the bank slip that proves the money actually moved.</span><span data-i18n="id">Membayarkan permintaan yang telah disetujui dan mencatat bukti transfer bank sebagai bukti uang benar-benar terkirim.</span></p>
+        </div>
+        <div class="card">
+          <h4><span class="role-pill Admin">Admin</span></h4>
+          <p><span data-i18n="en">Sets up user accounts, teams and companies, and can look back through the full audit trail.</span><span data-i18n="id">Menyiapkan akun pengguna, tim, dan perusahaan, serta dapat menelusuri kembali seluruh jejak audit.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BIG PICTURE -->
+    <section id="big-picture" data-roles="Everyone">
+      <p class="eyebrow"><span data-i18n="en">02 · The workflow</span><span data-i18n="id">02 · Alur Kerja</span></p>
+      <h2><span data-i18n="en">The big picture</span><span data-i18n="id">Gambaran Besar</span> <span class="role-tags"><span class="role-pill Everyone"><span data-i18n="en">Everyone</span><span data-i18n="id">Semua Peran</span></span></span></h2>
+      <p><span data-i18n="en">A voucher only ever moves forward along this path. No one can skip a step, and every step is stamped with who did it and when — that stamp is what makes the system auditable.</span><span data-i18n="id">Voucher hanya akan bergerak maju mengikuti alur ini. Tidak ada yang bisa melewati satu tahap pun, dan setiap tahap tercatat siapa yang melakukannya dan kapan — catatan inilah yang membuat sistem ini dapat diaudit.</span></p>
+
+      <div class="flow" aria-label="Voucher status workflow diagram">
+        <div class="flow-node" style="border-top:3px solid var(--st-draft)">
+          <span class="status">Draft</span><span class="who"><span data-i18n="en">Maker is filling it in</span><span data-i18n="id">Maker sedang mengisi</span></span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-top:3px solid var(--st-submitted)">
+          <span class="status">Submitted</span><span class="who"><span data-i18n="en">Maker sent it, waiting on Approver</span><span data-i18n="id">Sudah dikirim Maker, menunggu Approver</span></span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-branch">
+          <div class="flow-node" style="border-top:3px solid var(--st-approved)"><span class="status">Approved</span><span class="who"><span data-i18n="en">Approver signed off</span><span data-i18n="id">Disetujui Approver</span></span></div>
+          <div class="flow-node" style="border-top:3px solid var(--st-hold)"><span class="status">Hold</span><span class="who"><span data-i18n="en">Approver paused it</span><span data-i18n="id">Ditahan sementara oleh Approver</span></span></div>
+          <div class="flow-node" style="border-top:3px solid var(--st-changes)"><span class="status">Request Changes</span><span class="who"><span data-i18n="en">back to Maker to fix</span><span data-i18n="id">kembali ke Maker untuk diperbaiki</span></span></div>
+          <div class="flow-node" style="border-top:3px solid var(--st-rejected)"><span class="status">Rejected</span><span class="who"><span data-i18n="en">back to Maker to fix</span><span data-i18n="id">kembali ke Maker untuk diperbaiki</span></span></div>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-top:3px solid var(--st-slip)">
+          <span class="status">Pending Bank Slip</span><span class="who"><span data-i18n="en">Releaser recording payment</span><span data-i18n="id">Releaser sedang mencatat pembayaran</span></span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node" style="border-top:3px solid var(--st-paid)">
+          <span class="status">Paid</span><span class="who"><span data-i18n="en">done</span><span data-i18n="id">selesai</span></span>
+        </div>
+      </div>
+      <p style="font-size:.85rem;color:var(--ink-faint)"><span data-i18n="en">Rejected and Request Changes vouchers go back to the Maker, who edits and resubmits — that resubmission simply re-enters the flow at <strong>Submitted</strong>.</span><span data-i18n="id">Voucher yang berstatus Rejected atau Request Changes dikembalikan ke Maker, yang kemudian mengeditnya dan mengirim ulang — pengiriman ulang ini akan masuk kembali ke alur pada tahap <strong>Submitted</strong>.</span></p>
+    </section>
+
+    <!-- 3. GETTING STARTED -->
+    <section id="getting-started" data-roles="Everyone">
+      <p class="eyebrow"><span data-i18n="en">03 · Getting started</span><span data-i18n="id">03 · Memulai</span></p>
+      <h2><span data-i18n="en">Getting started</span><span data-i18n="id">Memulai</span> <span class="role-tags"><span class="role-pill Everyone"><span data-i18n="en">Everyone</span><span data-i18n="id">Semua Peran</span></span></span></h2>
+
+      <h3><span data-i18n="en">Logging in</span><span data-i18n="id">Cara masuk (login)</span></h3>
+      <p><span data-i18n="en">Go to the DMS web address your Admin gave you and enter your work email and password.</span><span data-i18n="id">Buka alamat web DMS yang diberikan Admin Anda, lalu masukkan email kerja dan kata sandi Anda.</span></p>
+      <div class="mock">
+        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="tab">Login</span></div>
+        <div class="mock-body">
+          <div class="mock-row">
+            <div class="mock-field"><label>Enter Email</label><div class="mock-input">jane.doe@company.com</div></div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-field"><label>Enter Password</label><div class="mock-input">••••••••••</div></div>
+          </div>
+          <div class="mock-actions"><span class="mock-btn primary">Login</span></div>
+        </div>
+      </div>
+      <p class="mock-caption"><span data-i18n="en">Illustration — layout only, not an exact screenshot.</span><span data-i18n="id">Ilustrasi — hanya tata letak, bukan tangkapan layar asli.</span></p>
+
+      <h3><span data-i18n="en">Your first login</span><span data-i18n="id">Login pertama Anda</span></h3>
+      <p><span data-i18n="en">New accounts (and any account an Admin has just reset) start with a <strong>temporary password</strong>. Log in with it, and DMS will immediately ask you to choose a permanent one on a "Set New Password" screen.</span><span data-i18n="id">Akun baru (dan akun mana pun yang baru saja direset oleh Admin) dimulai dengan <strong>kata sandi sementara</strong>. Masuk menggunakan kata sandi tersebut, dan DMS akan langsung meminta Anda memilih kata sandi tetap di layar "Set New Password".</span></p>
+      <div class="callout">
+        <strong><span data-i18n="en">Password rules</span><span data-i18n="id">Aturan kata sandi</span></strong>
+        <p><span data-i18n="en">At least 8 characters, with at least one lowercase letter, one uppercase letter, and one number. Type your temporary password once more to confirm it's really you, then your new password twice, and select <strong>Save &amp; Activate Account</strong>.</span><span data-i18n="id">Minimal 8 karakter, dengan setidaknya satu huruf kecil, satu huruf besar, dan satu angka. Ketik ulang kata sandi sementara Anda sekali lagi untuk konfirmasi identitas, lalu masukkan kata sandi baru Anda dua kali, dan pilih <strong>Save &amp; Activate Account</strong>.</span></p>
+      </div>
+
+      <h3><span data-i18n="en">Forgot your password?</span><span data-i18n="id">Lupa kata sandi?</span></h3>
+      <p><span data-i18n="en">There's no "forgot password" link on the login screen — DMS keeps that under an Admin's control. Ask your Admin to reset it for you; they'll hand you a new temporary password and you'll set your own on next login, exactly as above.</span><span data-i18n="id">Tidak ada tautan "lupa kata sandi" di layar login — DMS menyerahkan hal ini sepenuhnya ke Admin. Minta Admin Anda untuk mereset kata sandi; Anda akan menerima kata sandi sementara baru dan bisa membuat kata sandi sendiri saat login berikutnya, persis seperti langkah di atas.</span></p>
+
+      <h3><span data-i18n="en">Getting logged out automatically</span><span data-i18n="id">Keluar otomatis dari sistem</span></h3>
+      <p><span data-i18n="en">If you leave DMS open and idle for a while, your session quietly expires. The next time you click something, you'll be dropped back to the login screen — this is expected, not an error. Just log back in.</span><span data-i18n="id">Jika Anda membiarkan DMS terbuka tanpa aktivitas untuk beberapa saat, sesi Anda akan berakhir dengan sendirinya. Saat Anda mengklik sesuatu berikutnya, Anda akan dikembalikan ke layar login — ini normal, bukan kesalahan. Cukup masuk kembali.</span></p>
+
+      <h3><span data-i18n="en">Logging out</span><span data-i18n="id">Keluar (logout)</span></h3>
+      <p><span data-i18n="en">Click <strong>Logout</strong> in the top-right corner of any screen.</span><span data-i18n="id">Klik <strong>Logout</strong> di pojok kanan atas layar mana pun.</span></p>
+    </section>
+
+    <!-- 4. HOME SCREEN -->
+    <section id="home-screen" data-roles="Everyone">
+      <p class="eyebrow"><span data-i18n="en">04 · Layout</span><span data-i18n="id">04 · Tata Letak</span></p>
+      <h2><span data-i18n="en">Your home screen</span><span data-i18n="id">Layar Utama Anda</span> <span class="role-tags"><span class="role-pill Everyone"><span data-i18n="en">Everyone</span><span data-i18n="id">Semua Peran</span></span></span></h2>
+      <p><span data-i18n="en">Once you're logged in, the same shell frames every screen:</span><span data-i18n="id">Setelah masuk, kerangka tampilan yang sama akan membingkai setiap layar:</span></p>
+      <div class="mock">
+        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="tab">App shell</span></div>
+        <div class="mock-body">
+          <div class="mock-row" style="justify-content:space-between;align-items:center">
+            <strong style="font-size:.85rem">Data Management System</strong>
+            <div class="mock-row" style="margin:0;gap:.5rem;align-items:center">
+              <span class="mock-input" style="padding:.25rem .5rem;display:inline-flex;align-items:center;gap:.3rem"><svg class="ic"><use href="#ic-bell"/></svg> 2</span>
+              <span style="font-size:.78rem;color:var(--ink-soft)">Jane Doe (Maker)</span>
+              <span class="mock-btn secondary">Logout</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="mock-caption"><span data-i18n="en">Top bar: notification bell, your name and role, and Logout — always visible.</span><span data-i18n="id">Bilah atas: ikon notifikasi, nama dan peran Anda, serta Logout — selalu terlihat.</span></p>
+      <ul>
+        <li><span data-i18n="en"><strong>Sidebar tabs</strong> — Dashboard, Vouchers, Reports for everyone; <strong>Admin Panel</strong> only appears for Admin accounts.</span><span data-i18n="id"><strong>Tab bilah samping</strong> — Dashboard, Vouchers, Reports untuk semua peran; <strong>Admin Panel</strong> hanya muncul untuk akun Admin.</span></li>
+        <li><span data-i18n="en"><strong>Notification bell</strong> — shows a number badge for unread notifications. Click it to see the list, click a notification to mark it read, or use <strong>Mark all read</strong>.</span><span data-i18n="id"><strong>Ikon notifikasi</strong> — menampilkan angka untuk notifikasi yang belum dibaca. Klik untuk melihat daftarnya, klik satu notifikasi untuk menandainya sudah dibaca, atau gunakan <strong>Mark all read</strong>.</span></li>
+        <li><span data-i18n="en"><strong>Footer</strong> — a <strong>Release Notes</strong> link at the bottom of the page lists what's changed in each DMS update, written in plain language.</span><span data-i18n="id"><strong>Footer</strong> — tautan <strong>Release Notes</strong> di bagian bawah halaman berisi daftar perubahan pada setiap pembaruan DMS, ditulis dengan bahasa yang mudah dipahami.</span></li>
+      </ul>
+    </section>
+
+    <!-- 5. DASHBOARD -->
+    <section id="dashboard" data-roles="Everyone">
+      <p class="eyebrow"><span data-i18n="en">05 · Dashboard</span><span data-i18n="id">05 · Dashboard</span></p>
+      <h2><span data-i18n="en">Dashboard tab</span><span data-i18n="id">Tab Dashboard</span> <span class="role-tags"><span class="role-pill Everyone"><span data-i18n="en">Everyone</span><span data-i18n="id">Semua Peran</span></span></span></h2>
+      <p><span data-i18n="en">A read-only snapshot of activity — nothing to click through, just numbers at a glance.</span><span data-i18n="id">Ringkasan aktivitas yang hanya bisa dilihat — tidak ada yang perlu diklik, cukup lihat angkanya.</span></p>
+      <div class="mock">
+        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="tab">Dashboard</span></div>
+        <div class="mock-body">
+          <div class="stat-grid">
+            <div class="stat-card"><span class="n">128</span><span class="l">Total Vouchers</span></div>
+            <div class="stat-card"><span class="n">14</span><span class="l">In Progress</span></div>
+            <div class="stat-card"><span class="n">97</span><span class="l">Paid</span></div>
+            <div class="stat-card"><span class="n">3</span><span class="l">Overdue</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="mock-caption"><span data-i18n="en">A "Total Value (IDR)" figure sits alongside the cards — the combined amount of every voucher currently in the system.</span><span data-i18n="id">Angka "Total Value (IDR)" berada di samping kartu-kartu tersebut — jumlah gabungan seluruh voucher yang saat ini ada di sistem.</span></p>
+    </section>
+
+    <!-- 6. VOUCHERS TAB -->
+    <section id="vouchers-tab" data-roles="Everyone">
+      <p class="eyebrow"><span data-i18n="en">06 · Vouchers</span><span data-i18n="id">06 · Vouchers</span></p>
+      <h2><span data-i18n="en">Vouchers tab</span><span data-i18n="id">Tab Vouchers</span> <span class="role-tags"><span class="role-pill Everyone"><span data-i18n="en">Everyone</span><span data-i18n="id">Semua Peran</span></span></span></h2>
+      <p><span data-i18n="en">This is the shared list of every voucher you're allowed to see. What you can see here depends on your role:</span><span data-i18n="id">Ini adalah daftar bersama seluruh voucher yang boleh Anda lihat. Apa yang tampil di sini tergantung pada peran Anda:</span></p>
+      <ul>
+        <li><span data-i18n="en"><strong>Maker</strong> — only the vouchers you created.</span><span data-i18n="id"><strong>Maker</strong> — hanya voucher yang Anda buat sendiri.</span></li>
+        <li><span data-i18n="en"><strong>Approver</strong> — vouchers that are Submitted, Hold, Approved, Rejected, or Request Changes.</span><span data-i18n="id"><strong>Approver</strong> — voucher berstatus Submitted, Hold, Approved, Rejected, atau Request Changes.</span></li>
+        <li><span data-i18n="en"><strong>Releaser</strong> — vouchers that are Approved, Pending Bank Slip, Paid, or Rejected.</span><span data-i18n="id"><strong>Releaser</strong> — voucher berstatus Approved, Pending Bank Slip, Paid, atau Rejected.</span></li>
+        <li><span data-i18n="en"><strong>Admin</strong> — every voucher, plus an extra search box and date-range filter the other roles don't see.</span><span data-i18n="id"><strong>Admin</strong> — seluruh voucher, ditambah kotak pencarian dan filter rentang tanggal tambahan yang tidak dimiliki peran lain.</span></li>
+      </ul>
+
+      <div class="mock">
+        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="tab">Vouchers</span></div>
+        <div class="mock-body">
+          <div class="mock-row" style="justify-content:space-between;align-items:center">
+            <strong style="font-size:.9rem">Payment Vouchers</strong>
+            <span class="mock-btn primary">+ New Voucher</span>
+          </div>
+          <table class="mock-table">
+            <tr><th>Voucher No.</th><th>Vendor</th><th>Amount</th><th>Status</th><th>Due Date</th><th></th></tr>
+            <tr><td>PV-2026-07-00042</td><td>PT Supplier Jaya</td><td>12,500,000</td><td><span class="badge submitted">Submitted</span></td><td>28/07/2026</td><td><svg class="ic"><use href="#ic-eye"/></svg></td></tr>
+            <tr><td>PV-2026-07-00041</td><td>CV Mitra Utama</td><td>4,300,000</td><td><span class="badge approved">Approved</span></td><td>25/07/2026</td><td><svg class="ic"><use href="#ic-eye"/></svg> <svg class="ic"><use href="#ic-pencil"/></svg></td></tr>
+            <tr><td>PV-2026-06-00039</td><td>PT Cahaya Logistik</td><td>950,000</td><td><span class="badge paid">Paid</span></td><td>10/07/2026</td><td><svg class="ic"><use href="#ic-eye"/></svg></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="mock-caption"><span data-i18n="en">The <strong>+ New Voucher</strong> button only appears for Makers and Admins. Icons on the right are View (everyone), Edit and Delete (only where you're allowed).</span><span data-i18n="id">Tombol <strong>+ New Voucher</strong> hanya muncul untuk Maker dan Admin. Ikon di sebelah kanan adalah View (semua peran), Edit dan Delete (hanya jika Anda berwenang).</span></p>
+
+      <h3><span data-i18n="en">Status filter tabs</span><span data-i18n="id">Tab filter status</span></h3>
+      <p><span data-i18n="en">Along the top of the table: <em>All, Draft, Submitted, Hold, Approved, Request Changes, Pending Bank Slip, Paid, Rejected</em> — click one to narrow the list to that status. See the <a href="#glossary">status glossary</a> for what each one means.</span><span data-i18n="id">Di bagian atas tabel: <em>All, Draft, Submitted, Hold, Approved, Request Changes, Pending Bank Slip, Paid, Rejected</em> — klik salah satu untuk mempersempit daftar ke status tersebut. Lihat <a href="#glossary">daftar istilah status</a> untuk arti masing-masing.</span></p>
+
+      <h3><span data-i18n="en">Opening a voucher</span><span data-i18n="id">Membuka sebuah voucher</span></h3>
+      <p><span data-i18n="en">Click the eye icon (View) on any row to open the full record: every field, its document list, its full history (the <strong>Audit Timeline</strong>), and — if you're allowed to act on it — the action buttons for your role, covered in the sections below. A <strong>Download PDF</strong> button at the top produces a printable copy for your own records.</span><span data-i18n="id">Klik ikon mata (View) pada baris mana pun untuk membuka catatan lengkapnya: seluruh kolom data, daftar dokumen, riwayat lengkap (<strong>Audit Timeline</strong>), dan — jika Anda berwenang untuk bertindak atasnya — tombol aksi sesuai peran Anda, yang dibahas di bagian-bagian berikut. Tombol <strong>Download PDF</strong> di bagian atas menghasilkan salinan yang bisa dicetak untuk arsip Anda sendiri.</span></p>
+    </section>
+
+    <!-- 7. FOR MAKERS -->
+    <section id="for-makers" data-roles="Maker Admin">
+      <p class="eyebrow"><span data-i18n="en">07 · Maker workflow</span><span data-i18n="id">07 · Alur Kerja Maker</span></p>
+      <h2><span data-i18n="en">For Makers — raising a payment</span><span data-i18n="id">Untuk Maker — Mengajukan Pembayaran</span> <span class="role-tags"><span class="role-pill Maker">Maker</span></span></h2>
+      <p class="lede"><span data-i18n="en">As a Maker, you start every voucher and you're the only one who can edit it before it's approved.</span><span data-i18n="id">Sebagai Maker, Andalah yang memulai setiap voucher dan satu-satunya yang bisa mengeditnya sebelum disetujui.</span></p>
+
+      <h3><span data-i18n="en">Creating a voucher</span><span data-i18n="id">Membuat voucher</span></h3>
+      <p><span data-i18n="en">From the Vouchers tab, click <strong>+ New Voucher</strong>. The form is organized into sections — fill in what you know; only Vendor Name and Invoice Amount are strictly required to save.</span><span data-i18n="id">Dari tab Vouchers, klik <strong>+ New Voucher</strong>. Formulir ini terbagi menjadi beberapa bagian — isi sesuai yang Anda ketahui; hanya Vendor Name dan Invoice Amount yang wajib diisi untuk bisa disimpan.</span></p>
+
+      <ol class="steps">
+        <li><strong>Vendor Details</strong><span data-i18n="en">Vendor Name (required), and optionally Vendor ID, tax ID, contact person, phone, email and address.</span><span data-i18n="id">Vendor Name (wajib diisi), serta secara opsional Vendor ID, NPWP, contact person, nomor telepon, email, dan alamat.</span></li>
+        <li><strong>Company &amp; Department</strong><span data-i18n="en">Pick which company the payment is for, and which internal department it belongs to (Finance, Operations, Procurement, IT, HR, Marketing or Legal).</span><span data-i18n="id">Pilih perusahaan mana yang menjadi tujuan pembayaran, dan departemen internal yang mengajukannya (Finance, Operations, Procurement, IT, HR, Marketing, atau Legal).</span></li>
+        <li><strong>Invoice Details</strong><span data-i18n="en">Invoice number and date, due date, the Invoice Amount (required), and currency.</span><span data-i18n="id">Nomor dan tanggal faktur, tanggal jatuh tempo, Invoice Amount (wajib diisi), dan mata uang.</span></li>
+        <li><strong>Payment Details</strong><span data-i18n="en">How it'll be paid (Bank Transfer, Cash, Cheque or QRIS), payment terms, and a description of what the invoice is for.</span><span data-i18n="id">Cara pembayaran (Bank Transfer, Cash, Cheque, atau QRIS), termin pembayaran, dan deskripsi tujuan faktur tersebut.</span></li>
+        <li><strong>Tax Details</strong><span data-i18n="en">Tick "PPN Applicable" to add a PPN rate (11/10/5/1%) — DMS calculates the PPN amount for you. Tick "PPH Applicable" to enter a flat PPH deduction. The Total Payable at the bottom updates automatically and is always the figure the system uses — treat your own math as a check, not the final word.</span><span data-i18n="id">Centang "PPN Applicable" untuk menambahkan tarif PPN (11/10/5/1%) — DMS akan menghitung jumlah PPN-nya untuk Anda. Centang "PPH Applicable" untuk memasukkan potongan PPH dalam jumlah tetap. Total Payable di bagian bawah akan diperbarui otomatis dan selalu menjadi angka yang dipakai sistem — anggap perhitungan Anda sendiri sebagai pengecekan, bukan angka final.</span></li>
+        <li><strong>Documents</strong><span data-i18n="en">Upload a photo or PDF of the invoice — this is required before you can submit. You can also attach extra supporting documents.</span><span data-i18n="id">Unggah foto atau PDF faktur — ini wajib sebelum Anda bisa mengirim voucher. Anda juga bisa melampirkan dokumen pendukung tambahan.</span></li>
+      </ol>
+
+      <div class="callout">
+        <strong><span data-i18n="en">Auto-read invoices (OCR)</span><span data-i18n="id">Pembacaan otomatis faktur (OCR)</span></strong>
+        <p><span data-i18n="en">The moment you attach an invoice photo, DMS tries to read the invoice number, amount and date off it automatically and shows you a "Review Extracted Data" pop-up. Always check the suggested values before choosing <strong>Accept &amp; Fill Form</strong> — it only fills in fields you haven't already typed, and you can always choose <strong>Reject &amp; Enter Manually</strong> instead. If the scan can't read the invoice clearly, it simply won't suggest anything — you fill the form in yourself as normal.</span><span data-i18n="id">Begitu Anda melampirkan foto faktur, DMS akan mencoba membaca nomor faktur, jumlah, dan tanggal secara otomatis, lalu menampilkan jendela "Review Extracted Data". Selalu periksa nilai yang disarankan sebelum memilih <strong>Accept &amp; Fill Form</strong> — fitur ini hanya mengisi kolom yang belum Anda ketik sendiri, dan Anda selalu bisa memilih <strong>Reject &amp; Enter Manually</strong> sebagai gantinya. Jika hasil pindai tidak terbaca dengan jelas, sistem tidak akan menyarankan apa pun — Anda cukup mengisi formulir secara manual seperti biasa.</span></p>
+      </div>
+
+      <h3><span data-i18n="en">Submitting</span><span data-i18n="id">Mengirim voucher</span></h3>
+      <p><span data-i18n="en">Click <strong>Create Voucher</strong> to save it as a <span class="badge draft">Draft</span>. Open it again and select <strong>Submit Voucher</strong> to send it to the Approver — you'll need the invoice photo attached first, or DMS will stop you.</span><span data-i18n="id">Klik <strong>Create Voucher</strong> untuk menyimpannya sebagai <span class="badge draft">Draft</span>. Buka kembali dan pilih <strong>Submit Voucher</strong> untuk mengirimkannya ke Approver — Anda harus melampirkan foto faktur terlebih dahulu, atau DMS akan menghentikan proses.</span></p>
+
+      <h3><span data-i18n="en">If it comes back to you</span><span data-i18n="id">Jika voucher dikembalikan</span></h3>
+      <p><span data-i18n="en">An Approver can send a voucher back two ways, both landing on your Vouchers list for action:</span><span data-i18n="id">Approver dapat mengembalikan voucher dengan dua cara, dan keduanya akan muncul di daftar Vouchers Anda untuk ditindaklanjuti:</span></p>
+      <div class="card-grid">
+        <div class="card"><h4><span class="badge rejected">Rejected</span></h4><p><span data-i18n="en">The Approver (or Releaser) declined it outright, with a reason. Open the voucher to read it under "Rejection Reason", fix what's needed, and Submit again — DMS labels this a <strong>Resubmit Voucher</strong> and tracks it as a resubmission.</span><span data-i18n="id">Approver (atau Releaser) menolaknya secara langsung, disertai alasan. Buka voucher untuk membaca alasannya di bagian "Rejection Reason", perbaiki yang diperlukan, lalu Submit kembali — DMS akan menandainya sebagai <strong>Resubmit Voucher</strong> dan mencatatnya sebagai pengiriman ulang.</span></p></div>
+        <div class="card"><h4><span class="badge changes">Request Changes</span></h4><p><span data-i18n="en">The Approver wants specific edits before they'll consider it. The requested changes appear the same way — edit the voucher and resubmit.</span><span data-i18n="id">Approver menginginkan perubahan tertentu sebelum mempertimbangkannya lebih lanjut. Perubahan yang diminta akan muncul dengan cara yang sama — edit voucher tersebut dan kirim ulang.</span></p></div>
+      </div>
+      <p><span data-i18n="en">Both Draft and these returned vouchers are the only ones you can edit or delete — once something is Submitted, it's locked until an Approver acts on it.</span><span data-i18n="id">Hanya voucher berstatus Draft dan voucher yang dikembalikan ini yang bisa Anda edit atau hapus — begitu berstatus Submitted, voucher terkunci sampai Approver menindaklanjutinya.</span></p>
+    </section>
+
+    <!-- 8. FOR APPROVERS -->
+    <section id="for-approvers" data-roles="Approver Admin">
+      <p class="eyebrow"><span data-i18n="en">08 · Approver workflow</span><span data-i18n="id">08 · Alur Kerja Approver</span></p>
+      <h2><span data-i18n="en">For Approvers — reviewing requests</span><span data-i18n="id">Untuk Approver — Meninjau Permintaan</span> <span class="role-tags"><span class="role-pill Approver">Approver</span></span></h2>
+      <p class="lede"><span data-i18n="en">Your Vouchers tab shows everything Submitted or on Hold, across every Maker — there's no personal queue to assign, any Approver can act on any of them.</span><span data-i18n="id">Tab Vouchers Anda menampilkan semua voucher berstatus Submitted atau Hold dari semua Maker — tidak ada antrean khusus per orang, Approver mana pun bisa menindaklanjuti voucher mana pun.</span></p>
+
+      <p><span data-i18n="en">Open a voucher to see its full detail — vendor, amounts, tax breakdown, the attached invoice and any supporting documents — then choose one of four actions:</span><span data-i18n="id">Buka voucher untuk melihat detail lengkapnya — vendor, jumlah, rincian pajak, faktur yang dilampirkan, dan dokumen pendukung lainnya — lalu pilih salah satu dari empat tindakan berikut:</span></p>
+
+      <div class="card-grid">
+        <div class="card"><h4>Approve</h4><p><span data-i18n="en">Confirms the voucher is correct. It moves to <span class="badge approved">Approved</span> and becomes visible to Releasers immediately.</span><span data-i18n="id">Menyatakan voucher sudah benar. Voucher berpindah ke status <span class="badge approved">Approved</span> dan langsung terlihat oleh Releaser.</span></p></div>
+        <div class="card"><h4>Place on Hold</h4><p><span data-i18n="en">Pauses it without rejecting — useful if you need more time or information. An optional comment can explain why.</span><span data-i18n="id">Menahan voucher sementara tanpa menolaknya — berguna jika Anda butuh waktu atau informasi tambahan. Komentar opsional bisa menjelaskan alasannya.</span></p></div>
+        <div class="card"><h4>Request Changes</h4><p><span data-i18n="en">Sends it back to the Maker with a required note on what to fix. Moves to <span class="badge changes">Request Changes</span>.</span><span data-i18n="id">Mengembalikan voucher ke Maker disertai catatan wajib tentang apa yang perlu diperbaiki. Berpindah ke status <span class="badge changes">Request Changes</span>.</span></p></div>
+        <div class="card"><h4>Reject</h4><p><span data-i18n="en">Declines it outright with a required reason. Moves to <span class="badge rejected">Rejected</span>.</span><span data-i18n="id">Menolak voucher secara langsung disertai alasan yang wajib diisi. Berpindah ke status <span class="badge rejected">Rejected</span>.</span></p></div>
+      </div>
+
+      <div class="mock">
+        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="tab">Voucher detail</span></div>
+        <div class="mock-body">
+          <div class="mock-actions" style="justify-content:flex-start">
+            <span class="mock-btn primary">Approve</span>
+            <span class="mock-btn secondary">Place on Hold</span>
+            <span class="mock-btn secondary">Request Changes</span>
+            <span class="mock-btn danger">Reject</span>
+          </div>
+        </div>
+      </div>
+      <p class="mock-caption"><span data-i18n="en">Reject and Request Changes open a small reason box first — DMS won't let you submit either one empty, since that reason is what the Maker sees.</span><span data-i18n="id">Reject dan Request Changes akan membuka kotak alasan kecil terlebih dahulu — DMS tidak akan mengizinkan Anda mengirim tanpa mengisi alasan, karena itulah yang akan dilihat Maker.</span></p>
+
+      <div class="callout">
+        <strong><span data-i18n="en">Why can't I approve my own voucher?</span><span data-i18n="id">Mengapa saya tidak bisa menyetujui voucher saya sendiri?</span></strong>
+        <p><span data-i18n="en">Nobody — not even an Admin — can approve, hold, reject, release, or pay a voucher they created themselves. It's a deliberate check-and-balance: the person asking for money is never the same person confirming it's owed.</span><span data-i18n="id">Tidak ada seorang pun — bahkan Admin sekalipun — yang bisa menyetujui, menahan, menolak, merilis, atau membayar voucher yang ia buat sendiri. Ini adalah mekanisme check-and-balance yang disengaja: orang yang meminta pembayaran tidak boleh menjadi orang yang sama dengan yang mengonfirmasi kelayakannya.</span></p>
+      </div>
+    </section>
+
+    <!-- 9. FOR RELEASERS -->
+    <section id="for-releasers" data-roles="Releaser Admin">
+      <p class="eyebrow"><span data-i18n="en">09 · Releaser workflow</span><span data-i18n="id">09 · Alur Kerja Releaser</span></p>
+      <h2><span data-i18n="en">For Releasers — paying &amp; settling</span><span data-i18n="id">Untuk Releaser — Membayar &amp; Menyelesaikan</span> <span class="role-tags"><span class="role-pill Releaser">Releaser</span></span></h2>
+      <p class="lede"><span data-i18n="en">Once a voucher is Approved, it's yours to pay. Like Approvers, any Releaser can act on any Approved voucher.</span><span data-i18n="id">Begitu voucher berstatus Approved, tugas Andalah untuk membayarkannya. Seperti Approver, Releaser mana pun bisa menindaklanjuti voucher Approved mana pun.</span></p>
+
+      <h3><span data-i18n="en">Releasing payment</span><span data-i18n="id">Merilis pembayaran</span></h3>
+      <p><span data-i18n="en">Open an Approved voucher and choose <strong>Release Payment</strong> to confirm you're proceeding to pay it — it moves to <span class="badge slip">Pending Bank Slip</span>. Or choose <strong>Reject</strong>, with a reason, to send it back as <span class="badge rejected">Rejected</span> instead (for example, if something looks wrong that the Approver missed).</span><span data-i18n="id">Buka voucher berstatus Approved dan pilih <strong>Release Payment</strong> untuk mengonfirmasi bahwa Anda akan melanjutkan pembayarannya — voucher berpindah ke status <span class="badge slip">Pending Bank Slip</span>. Atau pilih <strong>Reject</strong>, disertai alasan, untuk mengembalikannya sebagai <span class="badge rejected">Rejected</span> (misalnya, jika ada sesuatu yang terlewat oleh Approver).</span></p>
+
+      <h3><span data-i18n="en">Recording the bank slip</span><span data-i18n="id">Mencatat bukti transfer bank</span></h3>
+      <p><span data-i18n="en">Once a voucher is <span class="badge slip">Pending Bank Slip</span>, its detail view shows an <strong>Upload Bank Slip</strong> form — this is how you tell DMS the payment actually happened.</span><span data-i18n="id">Begitu voucher berstatus <span class="badge slip">Pending Bank Slip</span>, tampilan detailnya akan menunjukkan formulir <strong>Upload Bank Slip</strong> — inilah cara Anda memberi tahu DMS bahwa pembayaran benar-benar telah terjadi.</span></p>
+      <div class="mock">
+        <div class="mock-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="tab">Bank Slip</span></div>
+        <div class="mock-body">
+          <div class="mock-row">
+            <div class="mock-field"><label>Slip Number</label><div class="mock-input">BSL-88213</div></div>
+            <div class="mock-field"><label>Payment Amount (IDR)</label><div class="mock-input">12,500,000</div></div>
+          </div>
+          <div class="mock-row">
+            <div class="mock-field"><label>Payment Date</label><div class="mock-input">16/07/2026</div></div>
+            <div class="mock-field"><label>Bank Name</label><div class="mock-input">Bank Mandiri</div></div>
+          </div>
+          <div class="mock-actions" style="justify-content:flex-start"><span class="mock-btn primary">Upload Slip</span></div>
+        </div>
+      </div>
+      <p class="mock-caption"><span data-i18n="en">Slip Number, Payment Amount and a copy of the slip (PDF/JPG/PNG) are required; the rest help with reconciliation later.</span><span data-i18n="id">Slip Number, Payment Amount, dan salinan bukti transfer (PDF/JPG/PNG) wajib diisi; kolom lainnya membantu proses rekonsiliasi nantinya.</span></p>
+
+      <ol class="steps">
+        <li><strong>Exact match</strong><span data-i18n="en">If your uploaded slip(s) add up to exactly the voucher's total payable amount, DMS marks it <span class="badge paid">Paid</span> automatically — nothing else to do.</span><span data-i18n="id">Jika total bukti transfer yang diunggah persis sama dengan total payable voucher, DMS akan otomatis menandainya <span class="badge paid">Paid</span> — tidak ada lagi yang perlu dilakukan.</span></li>
+        <li><strong>Under-covered</strong><span data-i18n="en">If the slips don't yet add up to the full amount, the voucher stays Pending — upload another slip, or use the manual override below if that's genuinely the final amount.</span><span data-i18n="id">Jika total bukti transfer belum mencapai jumlah penuh, voucher tetap Pending — unggah bukti transfer tambahan, atau gunakan override manual di bawah jika itu memang jumlah akhirnya.</span></li>
+        <li><strong>Over-covered</strong><span data-i18n="en">If the total is more than the voucher amount, DMS never auto-pays it — you must type an <strong>Override Reason</strong> and click <strong>Confirm &amp; Mark Paid</strong> to finalize it yourself.</span><span data-i18n="id">Jika totalnya melebihi jumlah voucher, DMS tidak akan pernah membayarkannya secara otomatis — Anda harus mengisi <strong>Override Reason</strong> dan mengklik <strong>Confirm &amp; Mark Paid</strong> untuk menyelesaikannya sendiri.</span></li>
+      </ol>
+      <p><span data-i18n="en">Every uploaded slip is listed with a Delete option, but only while the voucher is still Pending Bank Slip — once it's Paid, the record is locked for audit purposes.</span><span data-i18n="id">Setiap bukti transfer yang diunggah akan tercantum dengan opsi Delete, tetapi hanya selama voucher masih berstatus Pending Bank Slip — begitu berstatus Paid, catatan tersebut terkunci untuk keperluan audit.</span></p>
+    </section>
+
+    <!-- 10. FOR ADMINS -->
+    <section id="for-admins" data-roles="Admin">
+      <p class="eyebrow"><span data-i18n="en">10 · Admin panel</span><span data-i18n="id">10 · Panel Admin</span></p>
+      <h2><span data-i18n="en">For Admins — running the system</span><span data-i18n="id">Untuk Admin — Mengelola Sistem</span> <span class="role-tags"><span class="role-pill Admin">Admin</span></span></h2>
+      <p class="lede"><span data-i18n="en">The Admin Panel tab (visible only to your role) has five sections, reached from its own sub-menu: Users, Teams, Companies, Audit Log, and Settings.</span><span data-i18n="id">Tab Admin Panel (hanya terlihat untuk peran Anda) memiliki lima bagian, yang bisa diakses lewat sub-menu tersendiri: Users, Teams, Companies, Audit Log, dan Settings.</span></p>
+
+      <div class="callout warn">
+        <strong><span data-i18n="en">Good to know</span><span data-i18n="id">Perlu diketahui</span></strong>
+        <p><span data-i18n="en">As an Admin you can see every voucher and manage the whole system, but the Approve / Hold / Release / Reject buttons on a voucher only appear for accounts logged in as Approver or Releaser. If you need to act on a voucher's workflow yourself, do it from an account holding that role.</span><span data-i18n="id">Sebagai Admin, Anda bisa melihat semua voucher dan mengelola seluruh sistem, namun tombol Approve / Hold / Release / Reject pada voucher hanya muncul untuk akun yang login sebagai Approver atau Releaser. Jika Anda perlu bertindak langsung pada alur kerja sebuah voucher, lakukan dari akun yang memiliki peran tersebut.</span></p>
+      </div>
+
+      <h3>Users</h3>
+      <p><span data-i18n="en">Click <strong>Create User</strong> and fill in their Email Address, First Name, Last Name, Assigned Role (Admin, Maker, Approver or Releaser) and Team. DMS generates a temporary password for you to hand to them securely — they'll set their own on first login (see <a href="#getting-started">Getting started</a>).</span><span data-i18n="id">Klik <strong>Create User</strong> dan isi Email Address, First Name, Last Name, Assigned Role (Admin, Maker, Approver, atau Releaser), dan Team. DMS akan membuatkan kata sandi sementara untuk Anda berikan secara aman kepada pengguna tersebut — mereka akan membuat kata sandi sendiri saat login pertama (lihat bagian <a href="#getting-started">Memulai</a>).</span></p>
+      <ul>
+        <li><span data-i18n="en"><strong>Edit</strong> — change name, email, role or team.</span><span data-i18n="id"><strong>Edit</strong> — mengubah nama, email, peran, atau tim.</span></li>
+        <li><span data-i18n="en"><strong>Reset Password</strong> — generates a fresh temporary code (shown once, with a Copy button) and immediately signs that person out of any active session.</span><span data-i18n="id"><strong>Reset Password</strong> — membuat kode sementara baru (ditampilkan sekali, dengan tombol Copy) dan langsung mengeluarkan pengguna tersebut dari sesi aktif mana pun.</span></li>
+        <li><span data-i18n="en"><strong>Delete</strong> — blocked if it's your own account, the last remaining Admin, or a user with approval/notification history — reassign their role instead of deleting in that case.</span><span data-i18n="id"><strong>Delete</strong> — tidak bisa dilakukan jika itu akun Anda sendiri, Admin terakhir yang tersisa, atau pengguna yang memiliki riwayat persetujuan/notifikasi — dalam kasus ini, ubah perannya saja alih-alih menghapus.</span></li>
+      </ul>
+
+      <h3>Teams</h3>
+      <p><span data-i18n="en">Click <strong>Create Team</strong> and give it a name. Teams can't currently be renamed or removed from here, so name them carefully the first time.</span><span data-i18n="id">Klik <strong>Create Team</strong> dan beri nama. Saat ini tim tidak bisa diganti nama atau dihapus dari sini, jadi berikan nama dengan cermat sejak awal.</span></p>
+
+      <h3>Companies</h3>
+      <p><span data-i18n="en">Click <strong>Create Company</strong> to add an entity vouchers can be raised against — Company Name and Country are the essentials; currency, tax ID and contact details are optional but useful for reporting. Companies you add appear immediately in every Maker's Company dropdown.</span><span data-i18n="id">Klik <strong>Create Company</strong> untuk menambahkan entitas yang bisa dijadikan tujuan voucher — Company Name dan Country adalah yang paling penting; mata uang, NPWP, dan detail kontak bersifat opsional namun berguna untuk pelaporan. Perusahaan yang Anda tambahkan akan langsung muncul di dropdown Company milik setiap Maker.</span></p>
+
+      <h3>Audit Log</h3>
+      <p><span data-i18n="en">A running, searchable record of every administrative action (users/teams/companies created, edited, deleted, passwords reset) plus a link into any voucher's own history. This is the system's memory — nothing here can be edited or deleted.</span><span data-i18n="id">Catatan berkelanjutan dan bisa dicari dari setiap tindakan administratif (pembuatan/pengeditan/penghapusan user/tim/perusahaan, reset kata sandi), ditambah tautan ke riwayat masing-masing voucher. Ini adalah "ingatan" sistem — tidak ada yang bisa diedit atau dihapus dari sini.</span></p>
+
+      <h3>Settings</h3>
+      <p><span data-i18n="en">Currently one switch: <strong>Email Notifications</strong>. Turning it on sends an email alongside the in-app notification for every workflow event. If people report not receiving emails after you've enabled this, check with IT that outgoing mail is actually configured on the server — the toggle only controls whether DMS tries to send, not whether the server can.</span><span data-i18n="id">Saat ini hanya ada satu sakelar: <strong>Email Notifications</strong>. Mengaktifkannya akan mengirim email selain notifikasi dalam aplikasi untuk setiap kejadian dalam alur kerja. Jika ada pengguna yang melaporkan tidak menerima email setelah ini diaktifkan, periksa dengan tim IT apakah pengiriman email di server sudah dikonfigurasi — sakelar ini hanya mengatur apakah DMS mencoba mengirim, bukan apakah server mampu mengirimkannya.</span></p>
+
+      <div class="callout warn">
+        <strong><span data-i18n="en">Why is this switched off by default?</span><span data-i18n="id">Mengapa fitur ini nonaktif secara default?</span></strong>
+        <p><span data-i18n="en">Right now this is turned off because accounts in this environment still use placeholder/dummy email addresses. Turning it on would send real emails to addresses nobody actually owns — which can look like spam and risks getting the sending domain flagged. Once every account has been updated with a real, verified email, an Admin can switch this on at any time from this Settings tab; in-app notifications (the bell icon) keep working either way.</span><span data-i18n="id">Saat ini fitur ini dimatikan karena akun-akun di lingkungan ini masih menggunakan alamat email dummy/placeholder. Jika diaktifkan, email sungguhan akan terkirim ke alamat yang tidak dimiliki siapa pun — ini bisa dianggap spam dan berisiko membuat domain pengirim ditandai bermasalah. Setelah setiap akun diperbarui dengan email asli dan terverifikasi, Admin bisa mengaktifkan fitur ini kapan saja dari tab Settings ini; notifikasi dalam aplikasi (ikon lonceng) tetap berjalan seperti biasa baik fitur ini aktif maupun tidak.</span></p>
+      </div>
+    </section>
+
+    <!-- 11. REPORTS -->
+    <section id="reports" data-roles="Everyone">
+      <p class="eyebrow"><span data-i18n="en">11 · Reports</span><span data-i18n="id">11 · Laporan</span></p>
+      <h2><span data-i18n="en">Reports &amp; downloads</span><span data-i18n="id">Laporan &amp; Unduhan</span> <span class="role-tags"><span class="role-pill Everyone"><span data-i18n="en">Everyone</span><span data-i18n="id">Semua Peran</span></span></span></h2>
+      <p><span data-i18n="en">The Reports tab lets anyone filter vouchers by Company, Vendor, date range, amount range or free-text search, then export the results as <strong>CSV</strong>, <strong>XLSX</strong>, or <strong>PDF</strong> — useful for reconciliation, audits, or handing a summary to someone outside DMS.</span><span data-i18n="id">Tab Reports memungkinkan siapa pun menyaring voucher berdasarkan Company, Vendor, rentang tanggal, rentang jumlah, atau pencarian bebas, lalu mengekspor hasilnya sebagai <strong>CSV</strong>, <strong>XLSX</strong>, atau <strong>PDF</strong> — berguna untuk rekonsiliasi, audit, atau memberikan ringkasan kepada pihak di luar DMS.</span></p>
+      <p><span data-i18n="en">From any individual voucher, the <strong>Download PDF</strong> button produces a single-voucher record — invoice image, tax breakdown, approval history and payment info all in one file.</span><span data-i18n="id">Dari voucher mana pun, tombol <strong>Download PDF</strong> menghasilkan catatan satu voucher — gambar faktur, rincian pajak, riwayat persetujuan, dan informasi pembayaran, semuanya dalam satu berkas.</span></p>
+    </section>
+
+    <!-- 12. NOTIFICATIONS -->
+    <section id="notifications" data-roles="Everyone">
+      <p class="eyebrow"><span data-i18n="en">12 · Notifications</span><span data-i18n="id">12 · Notifikasi</span></p>
+      <h2><span data-i18n="en">Notifications &amp; email</span><span data-i18n="id">Notifikasi &amp; Email</span> <span class="role-tags"><span class="role-pill Everyone"><span data-i18n="en">Everyone</span><span data-i18n="id">Semua Peran</span></span></span></h2>
+      <p><span data-i18n="en">DMS notifies people automatically as a voucher moves — always in-app via the bell icon, and by email too if your Admin has switched that on.</span><span data-i18n="id">DMS memberi notifikasi secara otomatis setiap kali voucher berpindah status — selalu melalui ikon lonceng di dalam aplikasi, dan juga lewat email jika sudah diaktifkan oleh Admin Anda.</span></p>
+      <div class="data-table-wrap">
+        <table class="data">
+          <tr><th><span data-i18n="en">When</span><span data-i18n="id">Kapan</span></th><th><span data-i18n="en">Who gets notified</span><span data-i18n="id">Siapa yang diberi tahu</span></th></tr>
+          <tr><td><span data-i18n="en">A voucher is submitted</span><span data-i18n="id">Voucher dikirim (submit)</span></td><td><span data-i18n="en">Every Approver</span><span data-i18n="id">Semua Approver</span></td></tr>
+          <tr><td><span data-i18n="en">A voucher is approved</span><span data-i18n="id">Voucher disetujui</span></td><td><span data-i18n="en">The Maker (approved), and every Releaser (ready for release)</span><span data-i18n="id">Maker (voucher disetujui), dan semua Releaser (siap dirilis)</span></td></tr>
+          <tr><td><span data-i18n="en">A voucher is put on hold</span><span data-i18n="id">Voucher ditahan sementara (hold)</span></td><td><span data-i18n="en">No notification — check the Vouchers list</span><span data-i18n="id">Tidak ada notifikasi — periksa daftar Vouchers</span></td></tr>
+          <tr><td><span data-i18n="en">A voucher is rejected (by Approver or Releaser)</span><span data-i18n="id">Voucher ditolak (oleh Approver atau Releaser)</span></td><td><span data-i18n="en">The Maker, with the reason</span><span data-i18n="id">Maker, disertai alasannya</span></td></tr>
+          <tr><td><span data-i18n="en">Changes are requested</span><span data-i18n="id">Perubahan diminta</span></td><td><span data-i18n="en">The Maker, with the requested changes</span><span data-i18n="id">Maker, disertai perubahan yang diminta</span></td></tr>
+          <tr><td><span data-i18n="en">A voucher is released for payment</span><span data-i18n="id">Voucher dirilis untuk dibayarkan</span></td><td>Maker</td></tr>
+          <tr><td><span data-i18n="en">A voucher is marked Paid (auto or manual)</span><span data-i18n="id">Voucher ditandai Paid (otomatis atau manual)</span></td><td>Maker</td></tr>
+        </table>
+      </div>
+      <p><span data-i18n="en">Notifications go to <em>everyone holding that role</em>, not one assigned person — so any Approver or Releaser may be the one to act.</span><span data-i18n="id">Notifikasi dikirim ke <em>semua orang yang memegang peran tersebut</em>, bukan hanya satu orang tertentu — jadi Approver atau Releaser mana pun bisa menjadi yang menindaklanjuti.</span></p>
+      <p style="font-size:.85rem;color:var(--ink-faint)"><span data-i18n="en">Note: email alerts are currently switched off system-wide (accounts here still use placeholder emails) — you'll always get the in-app bell notification regardless. See <a href="#for-admins">For Admins</a> for why.</span><span data-i18n="id">Catatan: notifikasi email saat ini dimatikan untuk seluruh sistem (akun di sini masih menggunakan email placeholder) — notifikasi lonceng dalam aplikasi tetap selalu berjalan. Lihat <a href="#for-admins">Untuk Admin</a> untuk alasannya.</span></p>
+    </section>
+
+    <!-- 13. GLOSSARY -->
+    <section id="glossary" data-roles="Everyone">
+      <p class="eyebrow"><span data-i18n="en">13 · Reference</span><span data-i18n="id">13 · Referensi</span></p>
+      <h2><span data-i18n="en">Status glossary</span><span data-i18n="id">Daftar Istilah Status</span> <span class="role-tags"><span class="role-pill Everyone"><span data-i18n="en">Everyone</span><span data-i18n="id">Semua Peran</span></span></span></h2>
+      <div class="card-grid">
+        <div class="card"><h4><span class="badge draft">Draft</span></h4><p><span data-i18n="en">Being written by the Maker. Not visible to anyone else yet.</span><span data-i18n="id">Sedang ditulis oleh Maker. Belum terlihat oleh siapa pun selain Maker.</span></p></div>
+        <div class="card"><h4><span class="badge submitted">Submitted</span></h4><p><span data-i18n="en">Sent for approval, waiting on any Approver.</span><span data-i18n="id">Sudah dikirim untuk disetujui, menunggu Approver mana pun.</span></p></div>
+        <div class="card"><h4><span class="badge hold">Hold</span></h4><p><span data-i18n="en">Paused by an Approver, pending more information.</span><span data-i18n="id">Ditahan sementara oleh Approver, menunggu informasi tambahan.</span></p></div>
+        <div class="card"><h4><span class="badge approved">Approved</span></h4><p><span data-i18n="en">Signed off, waiting for a Releaser to pay it.</span><span data-i18n="id">Sudah disetujui, menunggu Releaser untuk membayarkannya.</span></p></div>
+        <div class="card"><h4><span class="badge changes">Request Changes</span></h4><p><span data-i18n="en">Sent back to the Maker with specific edits requested.</span><span data-i18n="id">Dikembalikan ke Maker dengan permintaan perubahan tertentu.</span></p></div>
+        <div class="card"><h4><span class="badge rejected">Rejected</span></h4><p><span data-i18n="en">Declined outright, with a reason. Can be fixed and resubmitted.</span><span data-i18n="id">Ditolak secara langsung, disertai alasan. Bisa diperbaiki dan dikirim ulang.</span></p></div>
+        <div class="card"><h4><span class="badge slip">Pending Bank Slip</span></h4><p><span data-i18n="en">Being paid — Releaser is recording the bank transaction(s).</span><span data-i18n="id">Sedang dibayarkan — Releaser sedang mencatat transaksi bank.</span></p></div>
+        <div class="card"><h4><span class="badge paid">Paid</span></h4><p><span data-i18n="en">Finished. The record is locked for audit purposes.</span><span data-i18n="id">Selesai. Catatan ini terkunci untuk keperluan audit.</span></p></div>
+      </div>
+    </section>
+
+    <!-- 14. FAQ -->
+    <section id="faq" data-roles="Everyone">
+      <p class="eyebrow"><span data-i18n="en">14 · FAQ</span><span data-i18n="id">14 · Tanya Jawab</span></p>
+      <h2><span data-i18n="en">Frequently asked questions</span><span data-i18n="id">Pertanyaan yang Sering Diajukan</span> <span class="role-tags"><span class="role-pill Everyone"><span data-i18n="en">Everyone</span><span data-i18n="id">Semua Peran</span></span></span></h2>
+
+      <details class="faq">
+        <summary><span data-i18n="en">Why can't I approve, release, or pay my own voucher?</span><span data-i18n="id">Mengapa saya tidak bisa menyetujui, merilis, atau membayar voucher saya sendiri?</span></summary>
+        <p><span data-i18n="en">DMS enforces separation of duties: the person who created a voucher can never be the one who checks, releases, or pays it — even Admin accounts follow this rule. Ask a colleague with the right role to act on it instead.</span><span data-i18n="id">DMS menerapkan pemisahan tugas (separation of duties): orang yang membuat voucher tidak boleh menjadi orang yang memeriksa, merilis, atau membayarnya — bahkan akun Admin pun mengikuti aturan ini. Mintalah rekan kerja dengan peran yang sesuai untuk menindaklanjutinya.</span></p>
+      </details>
+      <details class="faq">
+        <summary><span data-i18n="en">I was logged out with no warning — what happened?</span><span data-i18n="id">Saya keluar dari sistem tanpa peringatan — apa yang terjadi?</span></summary>
+        <p><span data-i18n="en">Your session simply expired from being idle. This isn't an error — just log back in with your usual email and password.</span><span data-i18n="id">Sesi Anda berakhir karena tidak ada aktivitas. Ini bukan kesalahan — cukup masuk kembali dengan email dan kata sandi seperti biasa.</span></p>
+      </details>
+      <details class="faq">
+        <summary><span data-i18n="en">I forgot my password.</span><span data-i18n="id">Saya lupa kata sandi.</span></summary>
+        <p><span data-i18n="en">There's no self-service reset — ask your Admin to reset it. You'll get a temporary password and choose your own on next login.</span><span data-i18n="id">Tidak ada fitur reset mandiri — minta Admin Anda untuk mereset kata sandi. Anda akan menerima kata sandi sementara dan bisa membuat kata sandi sendiri saat login berikutnya.</span></p>
+      </details>
+      <details class="faq">
+        <summary><span data-i18n="en">My voucher was rejected — now what?</span><span data-i18n="id">Voucher saya ditolak — lalu bagaimana?</span></summary>
+        <p><span data-i18n="en">Open it from your Vouchers list, read the reason shown under "Rejection Reason," make the fix, and select Submit Voucher again (DMS will label it a resubmission).</span><span data-i18n="id">Buka dari daftar Vouchers Anda, baca alasannya di bagian "Rejection Reason", lakukan perbaikan, lalu pilih Submit Voucher lagi (DMS akan menandainya sebagai pengiriman ulang).</span></p>
+      </details>
+      <details class="faq">
+        <summary><span data-i18n="en">The bank slip amount doesn't match the voucher.</span><span data-i18n="id">Jumlah pada bukti transfer tidak sesuai dengan voucher.</span></summary>
+        <p><span data-i18n="en">If it's short, upload another slip to cover the rest, or use the manual override if that's genuinely the final payment. If it's over, you must type an override reason before DMS will mark it Paid — it never auto-finalizes an over-payment.</span><span data-i18n="id">Jika kurang, unggah bukti transfer tambahan untuk menutupi sisanya, atau gunakan override manual jika itu memang jumlah pembayaran final. Jika lebih, Anda harus mengisi alasan override sebelum DMS menandainya Paid — sistem tidak akan pernah menyelesaikan kelebihan pembayaran secara otomatis.</span></p>
+      </details>
+      <details class="faq">
+        <summary><span data-i18n="en">I don't see an Admin Panel tab.</span><span data-i18n="id">Saya tidak melihat tab Admin Panel.</span></summary>
+        <p><span data-i18n="en">That's expected — it only appears for accounts with the Admin role. If you believe you should have it, ask your current Admin to check your assigned role.</span><span data-i18n="id">Itu wajar — tab ini hanya muncul untuk akun dengan peran Admin. Jika menurut Anda seharusnya Anda memilikinya, minta Admin Anda saat ini untuk memeriksa peran yang diberikan kepada Anda.</span></p>
+      </details>
+      <details class="faq">
+        <summary><span data-i18n="en">Can I delete a voucher?</span><span data-i18n="id">Bisakah saya menghapus voucher?</span></summary>
+        <p><span data-i18n="en">Only while it's still a Draft, and only if you created it (or you're an Admin). Once it's been submitted, it's kept for the audit trail — you can still edit and resubmit a Rejected or Request Changes voucher, but it can no longer be deleted.</span><span data-i18n="id">Hanya selama masih berstatus Draft, dan hanya jika Anda yang membuatnya (atau Anda seorang Admin). Setelah dikirim, voucher disimpan untuk keperluan jejak audit — Anda tetap bisa mengedit dan mengirim ulang voucher berstatus Rejected atau Request Changes, tetapi voucher tersebut tidak bisa lagi dihapus.</span></p>
+      </details>
+    </section>
+
+    <footer class="page">
+      <p><span data-i18n="en">This guide describes DMS behavior current as of the in-app Release Notes around version 1.3.0. Features can change between versions — check the <strong>Release Notes</strong> link in the app footer for what's new since this guide was written.</span><span data-i18n="id">Panduan ini menjelaskan perilaku DMS sesuai dengan Release Notes dalam aplikasi sekitar versi 1.3.0. Fitur dapat berubah antar versi — periksa tautan <strong>Release Notes</strong> di footer aplikasi untuk mengetahui pembaruan terbaru sejak panduan ini dibuat.</span></p>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var body = document.body;
+  var root = document.documentElement;
+
+  // Role filter
+  var chips = document.querySelectorAll('.role-chip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var role = chip.getAttribute('data-role');
+      if(role === 'everyone'){ body.removeAttribute('data-filter'); }
+      else { body.setAttribute('data-filter', role); }
+    });
+  });
+
+  // Language toggle (EN/ID)
+  var langBtns = document.querySelectorAll('[data-lang-btn]');
+  var titles = { en: 'DMS User Guide', id: 'Panduan Pengguna DMS' };
+  function setLang(lang){
+    root.setAttribute('lang', lang);
+    langBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-lang-btn') === lang ? 'true' : 'false'); });
+    document.title = titles[lang] || titles.en;
+    try{ localStorage.setItem('dms-guide-lang', lang); }catch(e){}
+  }
+  langBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-lang-btn')); });
+  });
+  setLang(root.getAttribute('lang') || 'en');
+
+  // Theme toggle
+  var themeBtns = document.querySelectorAll('[data-theme-btn]');
+  function setTheme(mode){
+    themeBtns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-theme-btn') === mode ? 'true' : 'false'); });
+    if(mode === 'auto'){ root.removeAttribute('data-theme'); }
+    else { root.setAttribute('data-theme', mode); }
+  }
+  themeBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ setTheme(btn.getAttribute('data-theme-btn')); });
+  });
+
+  // Scroll-spy for TOC
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav.toc a'));
+  var sections = links.map(function(l){ return document.querySelector(l.getAttribute('href')); }).filter(Boolean);
+  if('IntersectionObserver' in window && sections.length){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var id = '#' + entry.target.id;
+        var link = links.find(function(l){ return l.getAttribute('href') === id; });
+        if(!link) return;
+        if(entry.isIntersecting){
+          links.forEach(function(l){ l.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-10% 0px -70% 0px', threshold: 0 });
+    sections.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>
